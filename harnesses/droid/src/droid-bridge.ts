@@ -1,55 +1,15 @@
 import { readFileSync } from "node:fs";
 import { Database } from "bun:sqlite";
 import { streamDevin } from "./provider.ts";
+import { MODEL_IDS, MODEL_ALIASES, DEEPSEEK_DEVIN_UIDS } from "./generated-catalog.ts";
 
-const HOST = "127.0.0.1";
-const PORT = 20130;
+const HOST = process.env.HOST ?? "127.0.0.1";
+const PORT = Number(process.env.PORT ?? 20130);
+const MODEL_PREFIX = "devin";
+const CANONICAL_PREFIX_RE = new RegExp(`^${MODEL_PREFIX}/`);
 const DEVIN_BASE_URL = "https://server.codeium.com";
 const CREDENTIALS_PATH = "/Users/yo_macbook/.local/share/devin/credentials.toml";
 const DEVIN_MAX_TOKENS = 128_000;
-const FABLE_VARIANTS = ["low", "medium", "high", "xhigh", "max"] as const;
-const HAIKU_VARIANTS = ["low", "medium", "high", "xhigh", "max"] as const;
-const OPUS_VARIANTS = ["medium", "high", "xhigh", "max"] as const;
-const SWE_2_VARIANTS = ["medium", "high", "max"] as const;
-// Devin serves no low tier for SWE-2 Flash (swe-2-flash-low is permission_denied).
-const SWE_2_FLASH_VARIANTS = ["medium", "high", "max"] as const;
-// Gemini 4 Carbon is served by Devin as one UID per effort tier.
-const GEMINI_CARBON_VARIANTS = ["low", "medium", "high"] as const;
-// DeepSeek V4.1 Flash is served directly by Devin. The 1017 uids are the
-// real Devin model identifiers; the earlier "no DeepSeek" comment was stale.
-const DEEPSEEK_IDS = [
-	"deepseek-v4.1-flash",
-	"deepseek-v4.1-flash-none",
-	"deepseek-v4.1-flash-high",
-	"deepseek-v4.1-flash-max",
-] as const;
-const DEEPSEEK_DEVIN_UIDS: Record<string, string> = {
-	"deepseek-v4.1-flash": "deepseek-v4-1-flash-1017-low",
-	"deepseek-v4.1-flash-none": "deepseek-v4-1-flash-1017-none",
-	"deepseek-v4.1-flash-high": "deepseek-v4-1-flash-1017-high",
-	"deepseek-v4.1-flash-max": "deepseek-v4-1-flash-1017-max",
-};
-// Amp refuses to route Claude-named model IDs through a Custom URL connection,
-// so expose the same Haiku 5.5 effort variants under a Claude-free alias.
-const HAIKU_ALIASES: Record<string, string> = Object.fromEntries(
-	HAIKU_VARIANTS.map(variant => [`haiku-5-5-${variant}`, `claude-haiku-5-5-${variant}`]),
-);
-// Opus 5.5 gets the same treatment: Claude-free aliases for clients that
-// refuse to route Claude-named IDs through a custom OpenAI-compatible endpoint.
-const OPUS_ALIASES: Record<string, string> = Object.fromEntries(
-	OPUS_VARIANTS.map(variant => [`opus-5-5-${variant}`, `claude-opus-5-5-${variant}`]),
-);
-const MODEL_ALIASES: Record<string, string> = { ...HAIKU_ALIASES, ...OPUS_ALIASES };
-const MODEL_IDS = [
-	...FABLE_VARIANTS.map(variant => `claude-fable-5-1-${variant}`),
-	...HAIKU_VARIANTS.map(variant => `claude-haiku-5-5-${variant}`),
-	...OPUS_VARIANTS.map(variant => `claude-opus-5-5-${variant}`),
-	...Object.keys(MODEL_ALIASES),
-	...SWE_2_VARIANTS.map(variant => `swe-2-${variant}`),
-	...SWE_2_FLASH_VARIANTS.map(variant => `swe-2-flash-${variant}`),
-	...GEMINI_CARBON_VARIANTS.map(variant => `gemini-4-carbon-${variant}`),
-	...DEEPSEEK_IDS,
-] as const;
 const ROUTER_BASE_URL = "http://127.0.0.1:20128/v1";
 const ROUTER_DB_PATH = "/Users/yo_macbook/.9router/db/data.sqlite";
 
@@ -200,14 +160,24 @@ function toPiTools(rawTools: unknown): any[] | undefined {
 function modelFor(id: string): any {
 	return {
 		id,
-		name: id.startsWith("swe-2-flash-")
-			? `SWE-2 Flash ${id.split("-").at(-1)}`
+		name: id.startsWith("swe-2-1-")
+			? `SWE-2.1 ${id.split("-").at(-1)}`
+			: id.startsWith("swe-2-flash-")
+				? `SWE-2 Flash ${id.split("-").at(-1)}`
 			: id.startsWith("swe-2-")
 				? `SWE-2 ${id.split("-").at(-1)}`
 			: id.startsWith("deepseek-")
 				? `DeepSeek V4.1 Flash${id === "deepseek-v4.1-flash" ? "" : ` ${id.split("-").at(-1)}`}`
 				: id.startsWith("gemini-4-carbon-")
 					? `Gemini 4 Carbon ${id.split("-").at(-1)}`
+				: id.startsWith("gemini-4-neon-")
+					? `Gemini 4 Neon ${id.split("-").at(-1)}`
+				: id.startsWith("gemini-4-hydrogen-")
+					? `Gemini 4 Hydrogen ${id.split("-").at(-1)}`
+				: id.startsWith("gpt-6-2-astra-")
+					? `GPT-6.2 Astra ${id.split("-").at(-1)}`
+				: id.startsWith("gpt-6-2-sol-")
+					? `GPT-6.2 Sol ${id.split("-").at(-1)}`
 				: id.startsWith("claude-haiku-5-5-")
 					? `Claude Haiku 5.5 ${id.split("-").at(-1)}`
 					: id.startsWith("claude-opus-5-5-")
@@ -216,6 +186,9 @@ function modelFor(id: string): any {
 		api: "devin-agent",
 		provider: "devin",
 		reasoning: true,
+		// GPT-6.2 Sol and Astra are restricted to Devin Local clients; the
+		// provider switches the request metadata for these IDs.
+		devinLocal: id.startsWith("gpt-6-2-sol-") || id.startsWith("gpt-6-2-astra-"),
 		input: ["text", "image"],
 		cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
 		contextWindow: 1_000_000,
@@ -251,10 +224,43 @@ function sseDone(): string {
 	return "data: [DONE]\n\n";
 }
 
-function completionChunks(message: any, requestedModel: string): Record<string, any>[] {
-	const id = message.responseId ?? `devin-${crypto.randomUUID()}`;
+// Devin's upstream fails intermittently (seen 2026-11-08 as bursts of 502s).
+const SSE_HEADERS = { "content-type": "text/event-stream", "cache-control": "no-cache", connection: "close" };
+// Bun.serve caps idleTimeout at 255 s. Fast turns keep the current buffered
+// response (and a real 502); long turns switch to an SSE response with
+// keepalives so the proxy, tunnel, and 9Router all see an active stream.
+const envMs = (name: string, fallback: number) => {
+	const value = Number(process.env[name]);
+	return Number.isFinite(value) && value >= 0 ? value : fallback;
+};
+const EARLY_STREAM_AFTER_MS = envMs("DEVIN_EARLY_STREAM_MS", 20_000);
+const STREAM_HEARTBEAT_MS = envMs("DEVIN_STREAM_HEARTBEAT_MS", 10_000);
+const STREAM_TIMEOUT = Symbol("stream-timeout");
+
+function devinFailureResponse(message: any): Response {
+	return Response.json({ error: { message: message.errorMessage ?? "Devin request failed", type: "server_error" } }, { status: 502 });
+}
+
+// Devin's upstream fails intermittently (seen 2026-11-08 as bursts of 502s).
+// One pump drives every response shape. It owns exactly one upstream
+// generation, iterates its incremental events, and translates them into OpenAI
+// SSE text fed to a multiplexed sink: memory for fast buffered replies, plus
+// the client stream once it attaches. An attempt may be retried only while it
+// has produced no real content; once the first content delta is forwarded the
+// client owns the stream, so a later failure is surfaced, never retried.
+const DEVIN_RETRY_DELAYS_MS = [2_000, 5_000, 12_000];
+const DEVIN_NON_RETRYABLE = /permission_denied|unauthenticated|invalid_argument|failed_precondition|context length|too long|exceed/i;
+type DevinStreamStart = () => ReturnType<typeof streamDevin>;
+type DevinStreamEvent = ReturnType<typeof streamDevin> extends AsyncIterable<infer E> ? E : never;
+type DevinPump = {
+	completion: Promise<any>;
+	buffered: () => string;
+	attach: (sink: (text: string) => void) => void;
+};
+
+function streamDevinWithRetry(label: string, request: Request, start: DevinStreamStart, requestedModel: string): DevinPump {
+	const id = `devin-${crypto.randomUUID()}`;
 	const created = Math.floor(Date.now() / 1000);
-	const chunks: Record<string, any>[] = [];
 	const chunk = (delta: Record<string, any>, finishReason: string | null = null, usage?: any) => ({
 		id,
 		object: "chat.completion.chunk",
@@ -263,65 +269,168 @@ function completionChunks(message: any, requestedModel: string): Record<string, 
 		choices: [{ index: 0, delta, finish_reason: finishReason }],
 		...(usage ? { usage } : {}),
 	});
-
-	// Droid's OpenAI parser consumes streaming deltas. A full chat.completion
-	// object wrapped in SSE has `message`, not `delta`, and is therefore treated
-	// as an empty response even though curl can decode it.
-	chunks.push(chunk({ role: "assistant", content: null }));
-	let toolIndex = 0;
-	for (const part of message.content ?? []) {
-		if (part?.type === "thinking" && typeof part.thinking === "string" && part.thinking) {
-			chunks.push(chunk({ reasoning_content: part.thinking }));
-		} else if (part?.type === "text" && typeof part.text === "string" && part.text) {
-			chunks.push(chunk({ content: part.text }));
-		} else if (part?.type === "toolCall" && typeof part.name === "string") {
-			chunks.push(chunk({
-				tool_calls: [{
-					index: toolIndex++,
-					id: String(part.id ?? `call_${toolIndex}`),
-					type: "function",
-					function: {
-						name: part.name,
-						arguments: JSON.stringify(part.arguments ?? {}),
-					},
-				}],
-			}));
-		}
-	}
-
-	const hasToolCalls = toolIndex > 0;
-	const usage = {
-		prompt_tokens: message.usage?.input ?? 0,
-		completion_tokens: message.usage?.output ?? 0,
-		total_tokens: message.usage?.totalTokens ?? 0,
+	// The sink multiplexes memory and the live client stream: deltas always
+	// accumulate in memory, and after `attach` they also flow straight to the
+	// client. Fast turns reply from memory alone; slow turns replay memory once
+	// at attach time, then stream the remainder as it arrives.
+	const memory: string[] = [];
+	let live: ((text: string) => void) | undefined;
+	const emit = (text: string) => {
+		memory.push(text);
+		live?.(text);
 	};
-	chunks.push(chunk({}, hasToolCalls ? "tool_calls" : message.stopReason === "length" ? "length" : "stop", usage));
-	return chunks;
+	const openToolIndexes = new Map<number, number>();
+	let nextToolIndex = 0;
+	const finishText = (message: any): string => sse(chunk({}, message.stopReason === "length" ? "length" : message.stopReason === "toolUse" ? "tool_calls" : "stop", {
+		prompt_tokens: message?.usage?.input ?? 0,
+		completion_tokens: message?.usage?.output ?? 0,
+		total_tokens: message?.usage?.totalTokens ?? 0,
+	}));
+	const translate = (event: DevinStreamEvent): string | undefined => {
+		switch (event.type) {
+			case "start":
+				return sse(chunk({ role: "assistant", content: null }));
+			case "text_delta":
+				return sse(chunk({ content: event.delta }));
+			case "thinking_delta":
+				return sse(chunk({ reasoning_content: event.delta }));
+			case "toolcall_start": {
+				// Tool calls stream arguments as JSON fragments; the index binds
+				// every fragment of one call, and the first delta carries id, type,
+				// and name with empty arguments per the OpenAI shape.
+				const index = nextToolIndex++;
+				openToolIndexes.set(event.contentIndex, index);
+				const toolCall: any = event.partial?.content?.[event.contentIndex];
+				return sse(chunk({
+					tool_calls: [{
+						index,
+						id: String(toolCall?.id ?? `call_${index}`),
+						type: "function",
+						function: { name: toolCall?.name ?? "", arguments: "" },
+					}],
+				}));
+			}
+			case "toolcall_delta": {
+				if (!event.delta) return undefined;
+				const index = openToolIndexes.get(event.contentIndex) ?? 0;
+				return sse(chunk({ tool_calls: [{ index, function: { arguments: event.delta } }] }));
+			}
+		}
+		return undefined;
+	};
+	const completion = (async () => {
+		// Deltas forward to the client the moment upstream produces them; that is
+		// the whole point of the streaming path. Retry is therefore bounded by
+		// what the client has already seen: an attempt that produced real content
+		// can never be restarted (its tokens are already on the wire), so a later
+		// failure surfaces as an SSE error. Only a pre-content failure retries,
+		// and any partial output of a failed pre-content attempt is confined to
+		// text and thinking deltas — clients treat them as the stream so far,
+		// which a fresh attempt simply continues.
+		let contentForwarded = false;
+		for (let attempt = 0; ; attempt++) {
+			let terminal: any;
+			let attemptHasContent = false;
+			try {
+				for await (const event of start()) {
+					if (event.type === "done") {
+						terminal = event.message;
+						// The finish/usage chunk emits here, inside the pump's own
+						// control flow: emitting it in a consumer that awaits
+						// `completion` races the upstream stream, which can push `done`
+						// and close before the consumer's continuation ever runs.
+						emit(finishText(terminal));
+					} else if (event.type === "error") {
+						terminal = event.error;
+					} else {
+						if (event.type === "text_delta" || event.type === "thinking_delta" || event.type === "toolcall_delta") {
+							attemptHasContent = true;
+							contentForwarded = true;
+						}
+						const text = translate(event);
+						if (text !== undefined) emit(text);
+					}
+				}
+			} catch (error) {
+				terminal = { stopReason: "error", errorMessage: error instanceof Error ? error.message : String(error) };
+			}
+			const message = terminal ?? { stopReason: "error", errorMessage: "Devin stream ended without a terminal event" };
+			if (message.stopReason !== "error") return message;
+			if (contentForwarded || attemptHasContent) return message;
+			const reason = message.errorMessage ?? "unknown error";
+			const delay = DEVIN_RETRY_DELAYS_MS[attempt];
+			const retry = delay !== undefined && !request.signal.aborted && !DEVIN_NON_RETRYABLE.test(reason);
+			console.error(`[${new Date().toISOString()}] devin ${label} attempt ${attempt + 1} failed: ${reason}; ${retry ? `retrying in ${delay} ms` : "giving up"}`);
+			if (!retry) return message;
+			await Bun.sleep(delay + Math.floor(Math.random() * 1_000));
+		}
+	})();
+	completion.catch(() => {});
+	return {
+		completion,
+		buffered: () => memory.join(""),
+		attach: (sink) => {
+			live = sink;
+		},
+	};
 }
 
-// Devin's upstream fails intermittently (seen 2026-11-08 as bursts of 502s).
-// Both handlers buffer the whole result before replying, so a failed attempt
-// has sent nothing yet and can be retried transparently. Errors that a retry
-// cannot fix are returned at once.
-const DEVIN_RETRY_DELAYS_MS = [2_000, 5_000, 12_000];
-const DEVIN_NON_RETRYABLE = /permission_denied|unauthenticated|invalid_argument|failed_precondition|context length|too long|exceed/i;
+function devinStreamResponse(pump: DevinPump): Response {
+	const encoder = new TextEncoder();
+	let heartbeat: ReturnType<typeof setInterval> | undefined;
+	let closed = false;
+	const stream = new ReadableStream<Uint8Array>({
+		async start(controller) {
+			const send = (text: string) => {
+				if (closed) return;
+				try {
+					controller.enqueue(encoder.encode(text));
+				} catch {
+					closed = true;
+				}
+			};
+			heartbeat = setInterval(() => send(": keepalive\n\n"), STREAM_HEARTBEAT_MS);
+			send(pump.buffered());
+			pump.attach(send);
+			try {
+				const message = await pump.completion;
+				if (message.stopReason === "error" || message.stopReason === "aborted") {
+					send(sse({ error: { message: message.errorMessage ?? "Devin request failed", type: "server_error" } }));
+				} else {
+					send(sseDone());
+				}
+			} catch (error) {
+				send(sse({ error: { message: error instanceof Error ? error.message : String(error), type: "server_error" } }));
+			} finally {
+				if (heartbeat) clearInterval(heartbeat);
+				closed = true;
+				try {
+					controller.close();
+				} catch {}
+			}
+		},
+		cancel() {
+			closed = true;
+			if (heartbeat) clearInterval(heartbeat);
+		},
+	});
+	return new Response(stream, { headers: SSE_HEADERS });
+}
 
-async function devinResultWithRetry(label: string, request: Request, start: () => ReturnType<typeof streamDevin>): Promise<any> {
-	for (let attempt = 0; ; attempt++) {
-		let message: any;
-		try {
-			message = await start().result();
-		} catch (error) {
-			message = { stopReason: "error", errorMessage: error instanceof Error ? error.message : String(error) };
-		}
-		if (message.stopReason !== "error") return message;
-		const reason = message.errorMessage ?? "unknown error";
-		const delay = DEVIN_RETRY_DELAYS_MS[attempt];
-		const retry = delay !== undefined && !request.signal.aborted && !DEVIN_NON_RETRYABLE.test(reason);
-		console.error(`[${new Date().toISOString()}] devin ${label} attempt ${attempt + 1} failed: ${reason}; ${retry ? `retrying in ${delay} ms` : "giving up"}`);
-		if (!retry) return message;
-		await Bun.sleep(delay + Math.floor(Math.random() * 1_000));
+async function respondWithDevinResult(label: string, request: Request, start: DevinStreamStart, requestedModel: string, streamRequested: boolean): Promise<Response> {
+	const pump = streamDevinWithRetry(label, request, start, requestedModel);
+	if (!streamRequested) {
+		const message = await pump.completion;
+		if (message.stopReason === "error" || message.stopReason === "aborted") return devinFailureResponse(message);
+		return Response.json(completion(message, requestedModel));
 	}
+	const first = await Promise.race([pump.completion, Bun.sleep(EARLY_STREAM_AFTER_MS).then(() => STREAM_TIMEOUT)]);
+	if (first !== STREAM_TIMEOUT) {
+		const message = first as any;
+		if (message.stopReason === "error" || message.stopReason === "aborted") return devinFailureResponse(message);
+		return new Response(pump.buffered() + sseDone(), { headers: SSE_HEADERS });
+	}
+	return devinStreamResponse(pump);
 }
 
 // DeepSeek V4.1 Flash goes straight to Devin via streamDevin; the 1017 uids
@@ -344,14 +453,13 @@ async function handleDevinCompletion(request: Request, body: Record<string, any>
 			sessionId: request.headers.get("x-session-id") ?? body.user ?? crypto.randomUUID(),
 			chatModelUid: devinUid,
 		} as any;
-		const message = await devinResultWithRetry(modelId, request, () => streamDevin(modelFor(modelId), context, options));
-		if (message.stopReason === "error" || message.stopReason === "aborted") {
-			return Response.json({ error: { message: message.errorMessage ?? "Devin request failed", type: "server_error" } }, { status: 502 });
-		}
-		const result = completion(message, requestedModel);
-		if (body.stream === false) return Response.json(result);
-		const streamBody = completionChunks(message, requestedModel).map(sse).join("") + sseDone();
-		return new Response(streamBody, { headers: { "content-type": "text/event-stream", "cache-control": "no-cache", connection: "close" } });
+		return respondWithDevinResult(
+			modelId,
+			request,
+			() => streamDevin(modelFor(modelId), context, options),
+			requestedModel,
+			body.stream !== false,
+		);
 	} catch (error) {
 		const message = error instanceof Error ? error.message : String(error);
 		return Response.json({ error: { message, type: "server_error" } }, { status: 502 });
@@ -450,9 +558,9 @@ async function handleCompletion(request: Request): Promise<Response> {
 	} catch {
 		return Response.json({ error: { message: "Invalid JSON request", type: "invalid_request_error" } }, { status: 400 });
 	}
-	const requestedModel = typeof body.model === "string" ? body.model : "dv/claude-fable-5-1-low";
+	const requestedModel = typeof body.model === "string" ? body.model : `${MODEL_PREFIX}/claude-fable-5-1-low`;
 	const bareModelId = requestedModel
-		.replace(/^dv\//, "")
+		.replace(CANONICAL_PREFIX_RE, "")
 		.replace(/^devin-fable-5-1-/, "claude-fable-5-1-");
 	// Devin only exposes effort-suffixed Haiku/Opus IDs. Keep the old bare ID
 	// working for existing clients by defaulting it to medium.
@@ -479,14 +587,13 @@ async function handleCompletion(request: Request): Promise<Response> {
 			stopSequences: stop,
 			sessionId: request.headers.get("x-session-id") ?? body.user ?? crypto.randomUUID(),
 		} as any;
-		const message = await devinResultWithRetry(modelId, request, () => streamDevin(modelFor(modelId), context, options));
-		if (message.stopReason === "error" || message.stopReason === "aborted") {
-			return Response.json({ error: { message: message.errorMessage ?? "Devin request failed", type: "server_error" } }, { status: 502 });
-		}
-		const result = completion(message, requestedModel);
-		if (body.stream === false) return Response.json(result);
-		const streamBody = completionChunks(message, requestedModel).map(sse).join("") + sseDone();
-		return new Response(streamBody, { headers: { "content-type": "text/event-stream", "cache-control": "no-cache", connection: "close" } });
+		return respondWithDevinResult(
+			modelId,
+			request,
+			() => streamDevin(modelFor(modelId), context, options),
+			requestedModel,
+			body.stream !== false,
+		);
 	} catch (error) {
 		const message = error instanceof Error ? error.message : String(error);
 		return Response.json({ error: { message, type: "server_error" } }, { status: 502 });
@@ -502,7 +609,7 @@ const server = Bun.serve({
 		const url = new URL(request.url);
 		if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,POST,OPTIONS" } });
 		if (request.method === "GET" && url.pathname.endsWith("/models")) {
-			return Response.json({ object: "list", data: MODEL_IDS.map(model => ({ id: `dv/${model}`, object: "model", created: 0, owned_by: "devin" })) });
+			return Response.json({ object: "list", data: MODEL_IDS.map(model => ({ id: `${MODEL_PREFIX}/${model}`, object: "model", created: 0, owned_by: "devin" })) });
 		}
 		if (request.method === "POST" && url.pathname.endsWith("/chat/completions")) {
 			const t0 = Date.now();

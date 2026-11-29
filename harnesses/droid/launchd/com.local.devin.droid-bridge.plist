@@ -7,7 +7,7 @@
     <key>ProgramArguments</key>
     <array>
         <string>/opt/homebrew/bin/bun</string>
-        <string>/Users/yo_macbook/Documents/dev/devin-bridge/src/droid-bridge.ts</string>
+        <string>/Users/yo_macbook/Documents/dev/devin-bridge/harnesses/droid/src/droid-bridge.ts</string>
     </array>
     <!-- No WorkingDirectory (launchd cannot chdir into ~/Documents; TCC blocks
          it) and no ProcessType (Background wedges the job in xpcproxy). Both

@@ -1,4 +1,4 @@
-import { streamDevin } from "../../src/provider.ts";
+import { streamDevin } from "../droid/src/provider.ts";
 
 const FABLE_VARIANTS = ["low", "medium", "high", "xhigh", "max"] as const;
 const TOKEN_READER = new URL("./read-token.py", import.meta.url).pathname;

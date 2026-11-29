@@ -24,8 +24,13 @@ Connect/protobuf protocol directly; it does not shell out to the `devin` CLI.
 | Opus 5.5 | `claude-opus-5-5-{medium,high,xhigh,max}` | `claude-opus-5-5-*` |
 | Opus 5.5 alias | `opus-5-5-{medium,high,xhigh,max}` | same upstream as above |
 | SWE-2 | `swe-2-{medium,high,max}` | `swe-2-*` |
+| SWE-2.1 | `swe-2-1-{low,medium,high,xhigh,max}` | same |
 | SWE-2 Flash | `swe-2-flash-{medium,high,max}` | same |
 | Gemini 4 Carbon | `gemini-4-carbon-{low,medium,high}` | same |
+| Gemini 4 Hydrogen | `gemini-4-hydrogen-{low,medium,high,xhigh}` | same |
+| Gemini 4 Neon | `gemini-4-neon-{low,medium,high,xhigh}` | same |
+| GPT-6.2 Sol | `gpt-6-2-sol-{low,medium,high,xhigh,max}` | same |
+| GPT-6.2 Astra | `gpt-6-2-astra-{low,medium,high,xhigh,max}` | same |
 | DeepSeek V4.1 Flash | `deepseek-v4.1-flash`, `-none`, `-high`, `-max` | `deepseek-v4-1-flash-1017-*` |
 
 The `haiku-5-5-*` and `opus-5-5-*` aliases exist because some clients (Amp)
@@ -33,20 +38,80 @@ refuse to route Claude-named model IDs through a custom OpenAI-compatible
 endpoint. They select the same upstream model as the corresponding
 `claude-*` IDs.
 
-The bridge forwards the requested ID as Devin's `chatModelUid`, so any model
-listed by Devin's `GetCliModelConfigs` can be served by adding it to
-`MODEL_IDS` — no other wiring is needed.
+GPT-6.2 Sol and GPT-6.2 Astra are restricted to Devin Local clients. The
+bridge identifies as the Devin client for `gpt-6-2-sol-*` and
+`gpt-6-2-astra-*` requests; Devin rejects Windsurf-identified requests for
+those models with `permission_denied`.
+
+The bridge forwards the requested ID as Devin's `chatModelUid`. To add a model,
+edit `catalog/devin-models.json` and run `bun run generate`. The generated
+`harnesses/droid/src/generated-catalog.ts` is the bridge's model list and must
+not be edited by hand.
+
+## Consolidated model supply chain
+
+This repository owns the pieces that make Devin models available to coding
+harnesses:
+
+| Piece | Location | Responsibility |
+| --- | --- | --- |
+| Model catalog | `catalog/devin-models.json` | Canonical upstream, 9Router, and Amp names |
+| Devin bridge | `harnesses/droid/` | Exposes `devin/*` models and calls Devin |
+| Amp plugins | `harnesses/amp/` | Amp agent modes and desired connection mapping |
+| 9Router provider | `9router/` | Declares and verifies the provider node |
+| Pi integration | `harnesses/pi/` | Optional Pi agent extension |
+
+The catalog is the source of truth. A Devin model has three names:
+
+| Layer | Example | Rule |
+| --- | --- | --- |
+| Devin upstream | `claude-haiku-5-5-max` | Canonical `id` |
+| 9Router route | `devin/claude-haiku-5-5-max` | `devin/` + `id` |
+| Amp model | `devin/haiku-5-5-max` | Explicit `amp_id`, mapped to `router_id` |
+
+The `haiku-5-5-*` and `opus-5-5-*` upstream aliases exist because Amp refuses
+Claude-named IDs through a custom OpenAI-compatible connection. They are
+explicit aliases in the catalog, not a second model.
+
+### Add a model
+
+1. Add an entry to `catalog/devin-models.json`.
+2. Run `bun run generate` to regenerate `harnesses/droid/src/generated-catalog.ts`.
+3. Add the Amp mode if Amp should expose it.
+4. Add the `devin/* -> devin/*` line to
+   `harnesses/amp/connection-model-mapping.txt` (or the explicit alias target).
+5. Run `bun test` and `bun run verify:9router`.
+6. Install the Amp plugins and reload the bridge only as a reviewed cutover.
+
+The 9Router provider node is one-time configuration. Adding a model does not
+require a new provider entry; 9Router discovers the model from the bridge's
+`GET /v1/models`.
 
 ## Configuration
 
 | Setting | Default | Where |
 | ------- | ------- | ----- |
-| Listen host/port | `127.0.0.1:20130` | `src/droid-bridge.ts` |
+| Listen host/port | `127.0.0.1:20130` | `HOST`, `PORT` |
 | Devin credentials | `~/.local/share/devin/credentials.toml` | `CREDENTIALS_PATH` |
 | Devin API base | `https://server.codeium.com` | `DEVIN_BASE_URL` |
+| Early-stream threshold | `20000` ms | `DEVIN_EARLY_STREAM_MS` |
+| SSE keepalive interval | `10000` ms | `DEVIN_STREAM_HEARTBEAT_MS` |
 
 The credentials file must contain `windsurf_api_key`. Run `devin auth login`
 if it is missing or expired.
+
+## Long-running turns
+
+Bun's `Bun.serve` has a maximum `idleTimeout` of 255 seconds. The bridge waits
+up to 20 seconds for a complete Devin response so fast turns keep the normal
+buffered response and a real HTTP 502 on failure. If the response is still
+pending after 20 seconds, it switches to SSE and emits a `: keepalive` comment
+every 10 seconds until the result arrives. This keeps the local proxy, public
+tunnel, 9Router, and Amp from dropping a silent turn.
+
+The two timings can be overridden with `DEVIN_EARLY_STREAM_MS` and
+`DEVIN_STREAM_HEARTBEAT_MS` for local validation. Setting the threshold to `0`
+forces every streaming request through the early-stream path.
 
 ## Run
 
@@ -64,11 +129,12 @@ devin-bridge
 
 ## Run as a macOS service
 
-`launchd/com.local.devin.droid-bridge.plist` runs the bridge at login and
-restarts it if it exits. Copy it to `~/Library/LaunchAgents/` and load it:
+`harnesses/droid/launchd/com.local.devin.droid-bridge.plist` runs the bridge at
+login and restarts it if it exits. Copy it to `~/Library/LaunchAgents/` and
+load it:
 
 ```sh
-cp launchd/com.local.devin.droid-bridge.plist ~/Library/LaunchAgents/
+cp harnesses/droid/launchd/com.local.devin.droid-bridge.plist ~/Library/LaunchAgents/
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.local.devin.droid-bridge.plist
 launchctl kickstart -k gui/$(id -u)/com.local.devin.droid-bridge
 ```
@@ -78,25 +144,42 @@ Logs go to `/tmp/devin-droid-bridge.log`.
 ## Verify
 
 ```sh
+bun test
+bun run verify:9router
 curl -s http://127.0.0.1:20130/v1/models | jq -r '.data[].id'
 curl -s http://127.0.0.1:20130/v1/chat/completions \
   -H 'Content-Type: application/json' \
-  -d '{"model":"dv/haiku-5-5-max","messages":[{"role":"user","content":"ping"}],"max_tokens":16}'
+  -d '{"model":"devin/claude-haiku-5-5-max","messages":[{"role":"user","content":"ping"}],"max_tokens":16}'
 ```
 
 ## Layout
 
 ```
-src/droid-bridge.ts   HTTP server, request/response mapping
-src/provider.ts       Devin Connect/protobuf streaming client
-src/devin-proto.ts    Devin protobuf message definitions
-src/protobuf.ts       Minimal protobuf codec
-integrations/pi/      Optional Pi agent extension that registers the provider
-launchd/              macOS launchd service definition
+catalog/devin-models.json           canonical upstream, 9Router, and Amp names
+harnesses/
+  droid/
+    src/droid-bridge.ts             HTTP server, request/response mapping
+    src/generated-catalog.ts        generated model IDs, aliases, DeepSeek UIDs
+    src/provider.ts                 Devin Connect/protobuf streaming client
+    src/devin-proto.ts              Devin protobuf message definitions
+    src/protobuf.ts                 Minimal protobuf codec
+    bin/devin-bridge                CLI shim
+    launchd/                        macOS launchd service definition
+  amp/
+    plugins/                        Amp plugin sources
+    connection-model-mapping.txt    desired Amp connection mapping
+    install.sh                      copies plugins to ~/.config/amp/plugins
+  pi/                               Pi agent extension
+9router/
+  provider.json                     non-secret 9Router provider declaration
+  verify.ts                         read-only bridge/9Router/provider verifier
+scripts/generate-catalog.ts         generates harnesses/droid/src/generated-catalog.ts
+tests/                              Bun catalog, plugin, and provider tests
+docs/                               cutover record and plans
 ```
 
 ## Pi integration (optional)
 
-`integrations/pi/index.ts` registers the Devin provider inside the Pi agent.
+`harnesses/pi/index.ts` registers the Devin provider inside the Pi agent.
 It is kept here for reference; the bridge itself does not depend on Pi beyond
 the published `@earendil-works/pi-ai` types and event-stream helper.

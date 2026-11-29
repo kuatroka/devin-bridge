@@ -8,8 +8,11 @@
     "devin-bridge": "bin/devin-bridge"
   },
   "scripts": {
-    "start": "bun src/droid-bridge.ts",
-    "check": "bun build src/droid-bridge.ts --target=bun --outdir=.build"
+    "start": "bun harnesses/droid/src/droid-bridge.ts",
+    "generate": "bun scripts/generate-catalog.ts",
+    "test": "bun test",
+    "verify:9router": "bun 9router/verify.ts",
+    "check": "bun build harnesses/droid/src/droid-bridge.ts --target=bun --outdir=.build"
   },
   "dependencies": {
     "@earendil-works/pi-ai": "1.3.0"

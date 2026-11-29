@@ -555,13 +555,16 @@ function buildDevinChatRequest(
 			? [...DEVIN_DEFAULT_STOP_PATTERNS, ...options.stopSequences]
 			: DEVIN_DEFAULT_STOP_PATTERNS;
 	const messages = context.messages;
+	// GPT-6.2 Sol is served only to Devin Local clients; the Cascade API rejects
+	// Windsurf-identified requests for it with permission_denied.
+	const devinLocal = Boolean((model as Model<"devin-agent"> & { devinLocal?: boolean }).devinLocal);
 	return create(GetChatMessageRequestSchema, {
 		metadata: create(MetadataSchema, {
 			apiKey,
 			userJwt,
-			ideName: "windsurf",
+			ideName: devinLocal ? "devin" : "windsurf",
 			ideVersion: DEVIN_IDE_VERSION,
-			extensionName: "windsurf",
+			extensionName: devinLocal ? "devin" : "windsurf",
 			extensionVersion: DEVIN_EXTENSION_VERSION,
 			locale: "en",
 		}),

@@ -1,0 +1,648 @@
+{
+ "schema_version": 1,
+ "updated_at": "2026-11-24",
+ "provider": {
+  "name": "devin",
+  "bridge_base_url": "http://127.0.0.1:20130/v1",
+  "router_prefix": "devin",
+  "amp_prefix": "devin"
+ },
+ "models": [
+  {
+   "id": "claude-fable-5-1-low",
+   "family": "claude-fable-5-1",
+   "effort": "low",
+   "aliases": [],
+   "router_id": "devin/claude-fable-5-1-low",
+   "router_aliases": [],
+   "amp_id": null,
+   "amp_maps_to": null,
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "claude-fable-5-1-medium",
+   "family": "claude-fable-5-1",
+   "effort": "medium",
+   "aliases": [],
+   "router_id": "devin/claude-fable-5-1-medium",
+   "router_aliases": [],
+   "amp_id": null,
+   "amp_maps_to": null,
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "claude-fable-5-1-high",
+   "family": "claude-fable-5-1",
+   "effort": "high",
+   "aliases": [],
+   "router_id": "devin/claude-fable-5-1-high",
+   "router_aliases": [],
+   "amp_id": null,
+   "amp_maps_to": null,
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "claude-fable-5-1-xhigh",
+   "family": "claude-fable-5-1",
+   "effort": "xhigh",
+   "aliases": [],
+   "router_id": "devin/claude-fable-5-1-xhigh",
+   "router_aliases": [],
+   "amp_id": null,
+   "amp_maps_to": null,
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "claude-fable-5-1-max",
+   "family": "claude-fable-5-1",
+   "effort": "max",
+   "aliases": [],
+   "router_id": "devin/claude-fable-5-1-max",
+   "router_aliases": [],
+   "amp_id": null,
+   "amp_maps_to": null,
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "claude-haiku-5-5-low",
+   "family": "claude-haiku-5-5",
+   "effort": "low",
+   "aliases": [
+    "haiku-5-5-low"
+   ],
+   "router_id": "devin/claude-haiku-5-5-low",
+   "router_aliases": [
+    "devin/haiku-5-5-low"
+   ],
+   "amp_id": null,
+   "amp_maps_to": null,
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "claude-haiku-5-5-medium",
+   "family": "claude-haiku-5-5",
+   "effort": "medium",
+   "aliases": [
+    "haiku-5-5-medium"
+   ],
+   "router_id": "devin/claude-haiku-5-5-medium",
+   "router_aliases": [
+    "devin/haiku-5-5-medium"
+   ],
+   "amp_id": null,
+   "amp_maps_to": null,
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "claude-haiku-5-5-high",
+   "family": "claude-haiku-5-5",
+   "effort": "high",
+   "aliases": [
+    "haiku-5-5-high"
+   ],
+   "router_id": "devin/claude-haiku-5-5-high",
+   "router_aliases": [
+    "devin/haiku-5-5-high"
+   ],
+   "amp_id": null,
+   "amp_maps_to": null,
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "claude-haiku-5-5-xhigh",
+   "family": "claude-haiku-5-5",
+   "effort": "xhigh",
+   "aliases": [
+    "haiku-5-5-xhigh"
+   ],
+   "router_id": "devin/claude-haiku-5-5-xhigh",
+   "router_aliases": [
+    "devin/haiku-5-5-xhigh"
+   ],
+   "amp_id": null,
+   "amp_maps_to": null,
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "claude-haiku-5-5-max",
+   "family": "claude-haiku-5-5",
+   "effort": "max",
+   "aliases": [
+    "haiku-5-5-max"
+   ],
+   "router_id": "devin/claude-haiku-5-5-max",
+   "router_aliases": [
+    "devin/haiku-5-5-max"
+   ],
+   "amp_id": "devin/haiku-5-5-max",
+   "amp_maps_to": "devin/claude-haiku-5-5-max",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "claude-opus-5-5-medium",
+   "family": "claude-opus-5-5",
+   "effort": "medium",
+   "aliases": [
+    "opus-5-5-medium"
+   ],
+   "router_id": "devin/claude-opus-5-5-medium",
+   "router_aliases": [
+    "devin/opus-5-5-medium"
+   ],
+   "amp_id": null,
+   "amp_maps_to": null,
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "claude-opus-5-5-high",
+   "family": "claude-opus-5-5",
+   "effort": "high",
+   "aliases": [
+    "opus-5-5-high"
+   ],
+   "router_id": "devin/claude-opus-5-5-high",
+   "router_aliases": [
+    "devin/opus-5-5-high"
+   ],
+   "amp_id": null,
+   "amp_maps_to": null,
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "claude-opus-5-5-xhigh",
+   "family": "claude-opus-5-5",
+   "effort": "xhigh",
+   "aliases": [
+    "opus-5-5-xhigh"
+   ],
+   "router_id": "devin/claude-opus-5-5-xhigh",
+   "router_aliases": [
+    "devin/opus-5-5-xhigh"
+   ],
+   "amp_id": "devin/opus-5-5-xhigh",
+   "amp_maps_to": "devin/claude-opus-5-5-xhigh",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "claude-opus-5-5-max",
+   "family": "claude-opus-5-5",
+   "effort": "max",
+   "aliases": [
+    "opus-5-5-max"
+   ],
+   "router_id": "devin/claude-opus-5-5-max",
+   "router_aliases": [
+    "devin/opus-5-5-max"
+   ],
+   "amp_id": null,
+   "amp_maps_to": null,
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "swe-2-medium",
+   "family": "swe-2",
+   "effort": "medium",
+   "aliases": [],
+   "router_id": "devin/swe-2-medium",
+   "router_aliases": [],
+   "amp_id": "devin/swe-2-medium",
+   "amp_maps_to": "devin/swe-2-medium",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "swe-2-high",
+   "family": "swe-2",
+   "effort": "high",
+   "aliases": [],
+   "router_id": "devin/swe-2-high",
+   "router_aliases": [],
+   "amp_id": "devin/swe-2-high",
+   "amp_maps_to": "devin/swe-2-high",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "swe-2-max",
+   "family": "swe-2",
+   "effort": "max",
+   "aliases": [],
+   "router_id": "devin/swe-2-max",
+   "router_aliases": [],
+   "amp_id": "devin/swe-2-max",
+   "amp_maps_to": "devin/swe-2-max",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "swe-2-1-low",
+   "family": "swe-2-1",
+   "effort": "low",
+   "aliases": [],
+   "router_id": "devin/swe-2-1-low",
+   "router_aliases": [],
+   "amp_id": "devin/swe-2-1-low",
+   "amp_maps_to": "devin/swe-2-1-low",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "swe-2-1-medium",
+   "family": "swe-2-1",
+   "effort": "medium",
+   "aliases": [],
+   "router_id": "devin/swe-2-1-medium",
+   "router_aliases": [],
+   "amp_id": "devin/swe-2-1-medium",
+   "amp_maps_to": "devin/swe-2-1-medium",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "swe-2-1-high",
+   "family": "swe-2-1",
+   "effort": "high",
+   "aliases": [],
+   "router_id": "devin/swe-2-1-high",
+   "router_aliases": [],
+   "amp_id": "devin/swe-2-1-high",
+   "amp_maps_to": "devin/swe-2-1-high",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "swe-2-1-xhigh",
+   "family": "swe-2-1",
+   "effort": "xhigh",
+   "aliases": [],
+   "router_id": "devin/swe-2-1-xhigh",
+   "router_aliases": [],
+   "amp_id": "devin/swe-2-1-xhigh",
+   "amp_maps_to": "devin/swe-2-1-xhigh",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "swe-2-1-max",
+   "family": "swe-2-1",
+   "effort": "max",
+   "aliases": [],
+   "router_id": "devin/swe-2-1-max",
+   "router_aliases": [],
+   "amp_id": "devin/swe-2-1-max",
+   "amp_maps_to": "devin/swe-2-1-max",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "swe-2-flash-medium",
+   "family": "swe-2-flash",
+   "effort": "medium",
+   "aliases": [],
+   "router_id": "devin/swe-2-flash-medium",
+   "router_aliases": [],
+   "amp_id": "devin/swe-2-flash-medium",
+   "amp_maps_to": "devin/swe-2-flash-medium",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "swe-2-flash-high",
+   "family": "swe-2-flash",
+   "effort": "high",
+   "aliases": [],
+   "router_id": "devin/swe-2-flash-high",
+   "router_aliases": [],
+   "amp_id": "devin/swe-2-flash-high",
+   "amp_maps_to": "devin/swe-2-flash-high",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "swe-2-flash-max",
+   "family": "swe-2-flash",
+   "effort": "max",
+   "aliases": [],
+   "router_id": "devin/swe-2-flash-max",
+   "router_aliases": [],
+   "amp_id": "devin/swe-2-flash-max",
+   "amp_maps_to": "devin/swe-2-flash-max",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gemini-4-carbon-low",
+   "family": "gemini-4-carbon",
+   "effort": "low",
+   "aliases": [],
+   "router_id": "devin/gemini-4-carbon-low",
+   "router_aliases": [],
+   "amp_id": "devin/gemini-4-carbon-low",
+   "amp_maps_to": "devin/gemini-4-carbon-low",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gemini-4-carbon-medium",
+   "family": "gemini-4-carbon",
+   "effort": "medium",
+   "aliases": [],
+   "router_id": "devin/gemini-4-carbon-medium",
+   "router_aliases": [],
+   "amp_id": "devin/gemini-4-carbon-medium",
+   "amp_maps_to": "devin/gemini-4-carbon-medium",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gemini-4-carbon-high",
+   "family": "gemini-4-carbon",
+   "effort": "high",
+   "aliases": [],
+   "router_id": "devin/gemini-4-carbon-high",
+   "router_aliases": [],
+   "amp_id": "devin/gemini-4-carbon-high",
+   "amp_maps_to": "devin/gemini-4-carbon-high",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gemini-4-hydrogen-low",
+   "family": "gemini-4-hydrogen",
+   "effort": "low",
+   "aliases": [],
+   "router_id": "devin/gemini-4-hydrogen-low",
+   "router_aliases": [],
+   "amp_id": "devin/gemini-4-hydrogen-low",
+   "amp_maps_to": "devin/gemini-4-hydrogen-low",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gemini-4-hydrogen-medium",
+   "family": "gemini-4-hydrogen",
+   "effort": "medium",
+   "aliases": [],
+   "router_id": "devin/gemini-4-hydrogen-medium",
+   "router_aliases": [],
+   "amp_id": "devin/gemini-4-hydrogen-medium",
+   "amp_maps_to": "devin/gemini-4-hydrogen-medium",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gemini-4-hydrogen-high",
+   "family": "gemini-4-hydrogen",
+   "effort": "high",
+   "aliases": [],
+   "router_id": "devin/gemini-4-hydrogen-high",
+   "router_aliases": [],
+   "amp_id": "devin/gemini-4-hydrogen-high",
+   "amp_maps_to": "devin/gemini-4-hydrogen-high",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gemini-4-hydrogen-xhigh",
+   "family": "gemini-4-hydrogen",
+   "effort": "xhigh",
+   "aliases": [],
+   "router_id": "devin/gemini-4-hydrogen-xhigh",
+   "router_aliases": [],
+   "amp_id": "devin/gemini-4-hydrogen-xhigh",
+   "amp_maps_to": "devin/gemini-4-hydrogen-xhigh",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gemini-4-neon-low",
+   "family": "gemini-4-neon",
+   "effort": "low",
+   "aliases": [],
+   "router_id": "devin/gemini-4-neon-low",
+   "router_aliases": [],
+   "amp_id": "devin/gemini-4-neon-low",
+   "amp_maps_to": "devin/gemini-4-neon-low",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gemini-4-neon-medium",
+   "family": "gemini-4-neon",
+   "effort": "medium",
+   "aliases": [],
+   "router_id": "devin/gemini-4-neon-medium",
+   "router_aliases": [],
+   "amp_id": "devin/gemini-4-neon-medium",
+   "amp_maps_to": "devin/gemini-4-neon-medium",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gemini-4-neon-high",
+   "family": "gemini-4-neon",
+   "effort": "high",
+   "aliases": [],
+   "router_id": "devin/gemini-4-neon-high",
+   "router_aliases": [],
+   "amp_id": "devin/gemini-4-neon-high",
+   "amp_maps_to": "devin/gemini-4-neon-high",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gemini-4-neon-xhigh",
+   "family": "gemini-4-neon",
+   "effort": "xhigh",
+   "aliases": [],
+   "router_id": "devin/gemini-4-neon-xhigh",
+   "router_aliases": [],
+   "amp_id": "devin/gemini-4-neon-xhigh",
+   "amp_maps_to": "devin/gemini-4-neon-xhigh",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gpt-6-2-sol-low",
+   "family": "gpt-6-2-sol",
+   "effort": "low",
+   "aliases": [],
+   "router_id": "devin/gpt-6-2-sol-low",
+   "router_aliases": [],
+   "amp_id": "devin/gpt-6-2-sol-low",
+   "amp_maps_to": "devin/gpt-6-2-sol-low",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gpt-6-2-sol-medium",
+   "family": "gpt-6-2-sol",
+   "effort": "medium",
+   "aliases": [],
+   "router_id": "devin/gpt-6-2-sol-medium",
+   "router_aliases": [],
+   "amp_id": "devin/gpt-6-2-sol-medium",
+   "amp_maps_to": "devin/gpt-6-2-sol-medium",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gpt-6-2-sol-high",
+   "family": "gpt-6-2-sol",
+   "effort": "high",
+   "aliases": [],
+   "router_id": "devin/gpt-6-2-sol-high",
+   "router_aliases": [],
+   "amp_id": "devin/gpt-6-2-sol-high",
+   "amp_maps_to": "devin/gpt-6-2-sol-high",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gpt-6-2-sol-xhigh",
+   "family": "gpt-6-2-sol",
+   "effort": "xhigh",
+   "aliases": [],
+   "router_id": "devin/gpt-6-2-sol-xhigh",
+   "router_aliases": [],
+   "amp_id": "devin/gpt-6-2-sol-xhigh",
+   "amp_maps_to": "devin/gpt-6-2-sol-xhigh",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gpt-6-2-sol-max",
+   "family": "gpt-6-2-sol",
+   "effort": "max",
+   "aliases": [],
+   "router_id": "devin/gpt-6-2-sol-max",
+   "router_aliases": [],
+   "amp_id": "devin/gpt-6-2-sol-max",
+   "amp_maps_to": "devin/gpt-6-2-sol-max",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gpt-6-2-astra-low",
+   "family": "gpt-6-2-astra",
+   "effort": "low",
+   "aliases": [],
+   "router_id": "devin/gpt-6-2-astra-low",
+   "router_aliases": [],
+   "amp_id": "devin/gpt-6-2-astra-low",
+   "amp_maps_to": "devin/gpt-6-2-astra-low",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gpt-6-2-astra-medium",
+   "family": "gpt-6-2-astra",
+   "effort": "medium",
+   "aliases": [],
+   "router_id": "devin/gpt-6-2-astra-medium",
+   "router_aliases": [],
+   "amp_id": "devin/gpt-6-2-astra-medium",
+   "amp_maps_to": "devin/gpt-6-2-astra-medium",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gpt-6-2-astra-high",
+   "family": "gpt-6-2-astra",
+   "effort": "high",
+   "aliases": [],
+   "router_id": "devin/gpt-6-2-astra-high",
+   "router_aliases": [],
+   "amp_id": "devin/gpt-6-2-astra-high",
+   "amp_maps_to": "devin/gpt-6-2-astra-high",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gpt-6-2-astra-xhigh",
+   "family": "gpt-6-2-astra",
+   "effort": "xhigh",
+   "aliases": [],
+   "router_id": "devin/gpt-6-2-astra-xhigh",
+   "router_aliases": [],
+   "amp_id": "devin/gpt-6-2-astra-xhigh",
+   "amp_maps_to": "devin/gpt-6-2-astra-xhigh",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "gpt-6-2-astra-max",
+   "family": "gpt-6-2-astra",
+   "effort": "max",
+   "aliases": [],
+   "router_id": "devin/gpt-6-2-astra-max",
+   "router_aliases": [],
+   "amp_id": "devin/gpt-6-2-astra-max",
+   "amp_maps_to": "devin/gpt-6-2-astra-max",
+   "devin_uid": null,
+   "source": "devin"
+  },
+  {
+   "id": "deepseek-v4.1-flash",
+   "family": "deepseek-v4.1-flash",
+   "effort": "default",
+   "aliases": [],
+   "router_id": "devin/deepseek-v4.1-flash",
+   "router_aliases": [],
+   "amp_id": "devin/deepseek-v4.1-flash",
+   "amp_maps_to": "devin/deepseek-v4.1-flash",
+   "devin_uid": "deepseek-v4-1-flash-1017-low",
+   "source": "devin"
+  },
+  {
+   "id": "deepseek-v4.1-flash-none",
+   "family": "deepseek-v4.1-flash",
+   "effort": "none",
+   "aliases": [],
+   "router_id": "devin/deepseek-v4.1-flash-none",
+   "router_aliases": [],
+   "amp_id": "devin/deepseek-v4.1-flash-none",
+   "amp_maps_to": "devin/deepseek-v4.1-flash-none",
+   "devin_uid": "deepseek-v4-1-flash-1017-none",
+   "source": "devin"
+  },
+  {
+   "id": "deepseek-v4.1-flash-high",
+   "family": "deepseek-v4.1-flash",
+   "effort": "high",
+   "aliases": [],
+   "router_id": "devin/deepseek-v4.1-flash-high",
+   "router_aliases": [],
+   "amp_id": "devin/deepseek-v4.1-flash-high",
+   "amp_maps_to": "devin/deepseek-v4.1-flash-high",
+   "devin_uid": "deepseek-v4-1-flash-1017-high",
+   "source": "devin"
+  },
+  {
+   "id": "deepseek-v4.1-flash-max",
+   "family": "deepseek-v4.1-flash",
+   "effort": "max",
+   "aliases": [],
+   "router_id": "devin/deepseek-v4.1-flash-max",
+   "router_aliases": [],
+   "amp_id": "devin/deepseek-v4.1-flash-max",
+   "amp_maps_to": "devin/deepseek-v4.1-flash-max",
+   "devin_uid": "deepseek-v4-1-flash-1017-max",
+   "source": "devin"
+  }
+ ]
+}

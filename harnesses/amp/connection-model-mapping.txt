@@ -1,0 +1,56 @@
+# Desired Amp "9Router local" connection model routing table.
+# Apply through: amp config model-providers edit-router e40734b6-e1f5-4581-b860-45a33890fda7
+# Format: <amp model id> -> <9Router model id>
+oc/deepseek-v4.1-flash-free
+devin/swe-2-medium -> devin/swe-2-medium
+devin/swe-2-high -> devin/swe-2-high
+devin/swe-2-max -> devin/swe-2-max
+devin/swe-2-1-low -> devin/swe-2-1-low
+devin/swe-2-1-medium -> devin/swe-2-1-medium
+devin/swe-2-1-high -> devin/swe-2-1-high
+devin/swe-2-1-xhigh -> devin/swe-2-1-xhigh
+devin/swe-2-1-max -> devin/swe-2-1-max
+devin/deepseek-v4.1-flash -> devin/deepseek-v4.1-flash
+devin/deepseek-v4.1-flash-none -> devin/deepseek-v4.1-flash-none
+devin/deepseek-v4.1-flash-high -> devin/deepseek-v4.1-flash-high
+devin/deepseek-v4.1-flash-max -> devin/deepseek-v4.1-flash-max
+cx/gpt-6-luna-high -> cx/gpt-6-luna(high)
+cx/gpt-6-luna-xhigh -> cx/gpt-6-luna(xhigh)
+cx/gpt-6-luna-max -> cx/gpt-6-luna(max)
+devin/haiku-5-5-max -> devin/claude-haiku-5-5-max
+devin/swe-2-flash-medium -> devin/swe-2-flash-medium
+devin/swe-2-flash-high -> devin/swe-2-flash-high
+devin/swe-2-flash-max -> devin/swe-2-flash-max
+devin/gemini-4-carbon-low -> devin/gemini-4-carbon-low
+devin/gemini-4-carbon-medium -> devin/gemini-4-carbon-medium
+devin/gemini-4-carbon-high -> devin/gemini-4-carbon-high
+oc/deepseek-v4.1-flash-free-none -> oc/deepseek-v4.1-flash-free(none)
+oc/deepseek-v4.1-flash-free-high -> oc/deepseek-v4.1-flash-free(high)
+oc/deepseek-v4.1-flash-free-max -> oc/deepseek-v4.1-flash-free(max)
+engy/deepseek-v4.1-flash-1017(none) -> engy/deepseek-v4.1-flash-1017(none)
+engy/deepseek-v4.1-flash-1017(high) -> engy/deepseek-v4.1-flash-1017(high)
+engy/deepseek-v4.1-flash-1017(xhigh) -> engy/deepseek-v4.1-flash-1017(xhigh)
+engy/deepseek-v4.1-flash-1017(max) -> engy/deepseek-v4.1-flash-1017(max)
+litho/deepseek-v4.1-flash(none) -> litho/deepseek-ai/DeepSeek-V4.1-Flash(none)
+litho/deepseek-v4.1-flash(high) -> litho/deepseek-ai/DeepSeek-V4.1-Flash(high)
+litho/deepseek-v4.1-flash(max) -> litho/deepseek-ai/DeepSeek-V4.1-Flash(max)
+devin/gemini-4-hydrogen-low -> devin/gemini-4-hydrogen-low
+devin/gemini-4-hydrogen-medium -> devin/gemini-4-hydrogen-medium
+devin/gemini-4-hydrogen-high -> devin/gemini-4-hydrogen-high
+devin/gemini-4-hydrogen-xhigh -> devin/gemini-4-hydrogen-xhigh
+devin/gemini-4-neon-low -> devin/gemini-4-neon-low
+devin/gemini-4-neon-medium -> devin/gemini-4-neon-medium
+devin/gemini-4-neon-high -> devin/gemini-4-neon-high
+devin/gemini-4-neon-xhigh -> devin/gemini-4-neon-xhigh
+devin/gpt-6-2-sol-low -> devin/gpt-6-2-sol-low
+devin/gpt-6-2-sol-medium -> devin/gpt-6-2-sol-medium
+devin/gpt-6-2-sol-high -> devin/gpt-6-2-sol-high
+devin/gpt-6-2-sol-xhigh -> devin/gpt-6-2-sol-xhigh
+devin/gpt-6-2-sol-max -> devin/gpt-6-2-sol-max
+engy/deepseek-v4.1-flash-1017 -> engy/deepseek-v4.1-flash-1017
+devin/gpt-6-2-astra-low -> devin/gpt-6-2-astra-low
+devin/gpt-6-2-astra-medium -> devin/gpt-6-2-astra-medium
+devin/gpt-6-2-astra-high -> devin/gpt-6-2-astra-high
+devin/gpt-6-2-astra-xhigh -> devin/gpt-6-2-astra-xhigh
+devin/gpt-6-2-astra-max -> devin/gpt-6-2-astra-max
+devin/opus-5-5-xhigh -> devin/claude-opus-5-5-xhigh
