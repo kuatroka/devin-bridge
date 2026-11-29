@@ -175,8 +175,8 @@
    "router_aliases": [
     "devin/opus-5-5-high"
    ],
-   "amp_id": null,
-   "amp_maps_to": null,
+   "amp_id": "devin/opus-5-5-high",
+   "amp_maps_to": "devin/claude-opus-5-5-high",
    "devin_uid": null,
    "source": "devin"
   },

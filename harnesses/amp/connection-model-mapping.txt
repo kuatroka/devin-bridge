@@ -54,3 +54,4 @@ devin/gpt-6-2-astra-high -> devin/gpt-6-2-astra-high
 devin/gpt-6-2-astra-xhigh -> devin/gpt-6-2-astra-xhigh
 devin/gpt-6-2-astra-max -> devin/gpt-6-2-astra-max
 devin/opus-5-5-xhigh -> devin/claude-opus-5-5-xhigh
+devin/opus-5-5-high -> devin/claude-opus-5-5-high

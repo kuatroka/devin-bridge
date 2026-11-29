@@ -43,11 +43,12 @@
 // @amp-agent-mode {"key":"devin-gpt62-astra-xhigh","label":"Devin GPT-6.2 Astra xhigh","color":"#fb923c"}
 // @amp-agent-mode {"key":"devin-gpt62-astra-max","label":"Devin GPT-6.2 Astra max","color":"#fb923c"}
 // @amp-agent-mode {"key":"devin-opus-5-5-xhigh","label":"Devin Opus 5.5 xhigh","color":"#f59e0b"}
+// @amp-agent-mode {"key":"devin-opus-5-5-high","label":"Devin Opus 5.5 high","color":"#f59e0b"}
 
 import type { PluginAPI } from '@ampcode/plugin'
 
 export const description =
-	'Agent modes served by the local 9Router proxy: DeepSeek V4.1 Flash (OpenCode free tier), Devin SWE-2, Devin SWE-2.1, Devin SWE-2 Flash, Devin Haiku 5.5, Gemini 4 Carbon, Gemini 4 Hydrogen, Gemini 4 Neon, GPT-6.2 Sol, GPT-6.2 Astra, Opus 5.5 xhigh, and GPT-6 Luna.'
+	'Agent modes served by the local 9Router proxy: DeepSeek V4.1 Flash (OpenCode free tier), Devin SWE-2, Devin SWE-2.1, Devin SWE-2 Flash, Devin Haiku 5.5, Gemini 4 Carbon, Gemini 4 Hydrogen, Gemini 4 Neon, GPT-6.2 Sol, GPT-6.2 Astra, Opus 5.5 high and xhigh, and GPT-6 Luna.'
 
 export default function (amp: PluginAPI) {
 	const modes: {
@@ -438,6 +439,14 @@ export default function (amp: PluginAPI) {
 			effort: 'xhigh',
 			color: '#f59e0b',
 			description: 'Claude Opus 5.5 via the local Devin bridge, extra-high reasoning.',
+		},
+		{
+			key: 'devin-opus-5-5-high',
+			label: 'Devin Opus 5.5 high',
+			model: 'devin/opus-5-5-high',
+			effort: 'high',
+			color: '#f59e0b',
+			description: 'Claude Opus 5.5 via the local Devin bridge, high reasoning.',
 		},
 	]
 
