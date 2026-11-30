@@ -609,7 +609,7 @@ const server = Bun.serve({
 		const url = new URL(request.url);
 		if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,POST,OPTIONS" } });
 		if (request.method === "GET" && url.pathname.endsWith("/models")) {
-			return Response.json({ object: "list", data: MODEL_IDS.map(model => ({ id: `${MODEL_PREFIX}/${model}`, object: "model", created: 0, owned_by: "devin" })) });
+			return Response.json({ object: "list", data: MODEL_IDS.map(model => ({ id: model, object: "model", created: 0, owned_by: "devin" })) });
 		}
 		if (request.method === "POST" && url.pathname.endsWith("/chat/completions")) {
 			const t0 = Date.now();

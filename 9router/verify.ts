@@ -51,9 +51,8 @@ async function main(): Promise<number> {
 
 	for (const model of catalog.models) {
 		for (const id of [model.id, ...(model.aliases ?? [])]) {
-			const canonicalId = `${provider.prefix}/${id}`;
-			if (!bridgeIds.has(canonicalId)) {
-				errors.push(`bridge missing ${canonicalId}`);
+			if (!bridgeIds.has(id)) {
+				errors.push(`bridge missing ${id}`);
 			}
 		}
 

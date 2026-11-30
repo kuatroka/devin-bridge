@@ -11,8 +11,12 @@ Connect/protobuf protocol directly; it does not shell out to the `devin` CLI.
 
 | Method | Path                 | Purpose                          |
 | ------ | -------------------- | -------------------------------- |
-| GET    | `/v1/models`         | List the models this bridge serves |
+| GET    | `/v1/models`         | List the bare model IDs this bridge serves |
 | POST   | `/v1/chat/completions` | Chat Completions (streaming or `stream: false`) |
+
+The bridge returns bare IDs such as `swe-2-1-max`. 9Router's provider node
+adds the `devin/` prefix, so clients call `devin/swe-2-1-max`. The bridge
+also accepts the prefixed form and strips it before routing.
 
 ## Models
 
