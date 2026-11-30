@@ -1,4 +1,3 @@
-// @amp-agent-mode {"key":"engy-ds41-none","label":"ENGY DS 4.1 Flash none","color":"#f43f5e"}
 // @amp-agent-mode {"key":"engy-ds41-high","label":"ENGY DS 4.1 Flash high","color":"#f43f5e"}
 // @amp-agent-mode {"key":"engy-ds41-xhigh","label":"ENGY DS 4.1 Flash xhigh","color":"#f43f5e"}
 // @amp-agent-mode {"key":"engy-ds41-max","label":"ENGY DS 4.1 Flash max","color":"#f43f5e"}
@@ -20,11 +19,6 @@ const modes: {
 	label: string
 	effort: 'none' | 'high' | 'xhigh' | 'max'
 }[] = [
-	{
-		key: 'engy-ds41-none',
-		label: 'ENGY DS 4.1 Flash none',
-		effort: 'none',
-	},
 	{
 		key: 'engy-ds41-high',
 		label: 'ENGY DS 4.1 Flash high',

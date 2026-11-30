@@ -1,16 +1,11 @@
 // @amp-agent-mode {"key":"oc-ds-flash-41","label":"OC DS Flash 4.1","color":"#0ea5e9"}
-// @amp-agent-mode {"key":"oc-ds-flash-41-none","label":"OC DS Flash 4.1 none","color":"#0ea5e9"}
 // @amp-agent-mode {"key":"oc-ds-flash-41-high","label":"OC DS Flash 4.1 high","color":"#0ea5e9"}
 // @amp-agent-mode {"key":"oc-ds-flash-41-max","label":"OC DS Flash 4.1 max","color":"#0ea5e9"}
-// @amp-agent-mode {"key":"devin-swe2-medium","label":"Devin SWE-2 medium","color":"#7c3aed"}
 // @amp-agent-mode {"key":"devin-swe2-high","label":"Devin SWE-2 high","color":"#7c3aed"}
 // @amp-agent-mode {"key":"devin-swe2-max","label":"Devin SWE-2 max","color":"#7c3aed"}
-// @amp-agent-mode {"key":"devin-swe21-low","label":"Devin SWE-2.1 low","color":"#8b5cf6"}
-// @amp-agent-mode {"key":"devin-swe21-medium","label":"Devin SWE-2.1 medium","color":"#8b5cf6"}
 // @amp-agent-mode {"key":"devin-swe21-high","label":"Devin SWE-2.1 high","color":"#8b5cf6"}
 // @amp-agent-mode {"key":"devin-swe21-xhigh","label":"Devin SWE-2.1 xhigh","color":"#8b5cf6"}
 // @amp-agent-mode {"key":"devin-swe21-max","label":"Devin SWE-2.1 max","color":"#8b5cf6"}
-// @amp-agent-mode {"key":"devin-swe2-flash-medium","label":"Devin SWE-2 Flash medium","color":"#a855f7"}
 // @amp-agent-mode {"key":"devin-swe2-flash-high","label":"Devin SWE-2 Flash high","color":"#a855f7"}
 // @amp-agent-mode {"key":"devin-swe2-flash-max","label":"Devin SWE-2 Flash max","color":"#a855f7"}
 // @amp-agent-mode {"key":"devin-haiku-5-5-max","label":"Devin Haiku 5.5 max","color":"#f59e0b"}
@@ -18,32 +13,22 @@
 // @amp-agent-mode {"key":"cx-luna-xhigh","label":"CX GPT-6 Luna xhigh","color":"#6366f1"}
 // @amp-agent-mode {"key":"cx-luna-max","label":"CX GPT-6 Luna max","color":"#6366f1"}
 // @amp-agent-mode {"key":"devin-ds-flash-41","label":"Devin DS Flash 4.1","color":"#10b981"}
-// @amp-agent-mode {"key":"devin-ds-flash-41-none","label":"Devin DS Flash 4.1 none","color":"#10b981"}
 // @amp-agent-mode {"key":"devin-ds-flash-41-high","label":"Devin DS Flash 4.1 high","color":"#10b981"}
 // @amp-agent-mode {"key":"devin-ds-flash-41-max","label":"Devin DS Flash 4.1 max","color":"#10b981"}
-// @amp-agent-mode {"key":"devin-g4-carbon-low","label":"Devin G4 Carbon low","color":"#14b8a6"}
-// @amp-agent-mode {"key":"devin-g4-carbon-medium","label":"Devin G4 Carbon medium","color":"#14b8a6"}
 // @amp-agent-mode {"key":"devin-g4-carbon-high","label":"Devin G4 Carbon high","color":"#14b8a6"}
-// @amp-agent-mode {"key":"devin-g4-hydrogen-low","label":"Devin G4 Hydrogen low","color":"#06b6d4"}
-// @amp-agent-mode {"key":"devin-g4-hydrogen-medium","label":"Devin G4 Hydrogen medium","color":"#06b6d4"}
 // @amp-agent-mode {"key":"devin-g4-hydrogen-high","label":"Devin G4 Hydrogen high","color":"#06b6d4"}
 // @amp-agent-mode {"key":"devin-g4-hydrogen-xhigh","label":"Devin G4 Hydrogen xhigh","color":"#06b6d4"}
-// @amp-agent-mode {"key":"devin-g4-neon-low","label":"Devin G4 Neon low","color":"#84cc16"}
-// @amp-agent-mode {"key":"devin-g4-neon-medium","label":"Devin G4 Neon medium","color":"#84cc16"}
 // @amp-agent-mode {"key":"devin-g4-neon-high","label":"Devin G4 Neon high","color":"#84cc16"}
 // @amp-agent-mode {"key":"devin-g4-neon-xhigh","label":"Devin G4 Neon xhigh","color":"#84cc16"}
-// @amp-agent-mode {"key":"devin-gpt62-sol-low","label":"Devin GPT-6.2 Sol low","color":"#f97316"}
-// @amp-agent-mode {"key":"devin-gpt62-sol-medium","label":"Devin GPT-6.2 Sol medium","color":"#f97316"}
 // @amp-agent-mode {"key":"devin-gpt62-sol-high","label":"Devin GPT-6.2 Sol high","color":"#f97316"}
 // @amp-agent-mode {"key":"devin-gpt62-sol-xhigh","label":"Devin GPT-6.2 Sol xhigh","color":"#f97316"}
 // @amp-agent-mode {"key":"devin-gpt62-sol-max","label":"Devin GPT-6.2 Sol max","color":"#f97316"}
-// @amp-agent-mode {"key":"devin-gpt62-astra-low","label":"Devin GPT-6.2 Astra low","color":"#fb923c"}
-// @amp-agent-mode {"key":"devin-gpt62-astra-medium","label":"Devin GPT-6.2 Astra medium","color":"#fb923c"}
 // @amp-agent-mode {"key":"devin-gpt62-astra-high","label":"Devin GPT-6.2 Astra high","color":"#fb923c"}
-// @amp-agent-mode {"key":"devin-gpt62-astra-xhigh","label":"Devin GPT-6.2 Astra xhigh","color":"#fb923c"}
+// @amp-agent-mode {"key":"devin-gpt62-astra-xhigh","label":"Devin GPT-6.2 Astra xh","color":"#fb923c"}
 // @amp-agent-mode {"key":"devin-gpt62-astra-max","label":"Devin GPT-6.2 Astra max","color":"#fb923c"}
 // @amp-agent-mode {"key":"devin-opus-5-5-xhigh","label":"Devin Opus 5.5 xhigh","color":"#f59e0b"}
 // @amp-agent-mode {"key":"devin-opus-5-5-high","label":"Devin Opus 5.5 high","color":"#f59e0b"}
+
 
 import type { PluginAPI } from '@ampcode/plugin'
 
@@ -274,7 +259,7 @@ export default function (amp: PluginAPI) {
 		},
 		{
 			key: 'devin-gpt62-astra-xhigh',
-			label: 'Devin GPT-6.2 Astra xhigh',
+			label: 'Devin GPT-6.2 Astra xh',
 			model: 'devin/gpt-6-2-astra-xhigh',
 			effort: 'xhigh',
 			color: '#fb923c',

@@ -1,4 +1,3 @@
-// @amp-agent-mode {"key":"litho-ds41-none","label":"Lithosai DS Flash none","color":"#60a5fa"}
 // @amp-agent-mode {"key":"litho-ds41-high","label":"Lithosai DS Flash high","color":"#60a5fa"}
 // @amp-agent-mode {"key":"litho-ds41-max","label":"Lithosai DS Flash max","color":"#60a5fa"}
 
@@ -20,11 +19,6 @@ const modes: {
 	label: string
 	effort: 'none' | 'high' | 'max'
 }[] = [
-	{
-		key: 'litho-ds41-none',
-		label: 'Lithosai DS Flash none',
-		effort: 'none',
-	},
 	{
 		key: 'litho-ds41-high',
 		label: 'Lithosai DS Flash high',
