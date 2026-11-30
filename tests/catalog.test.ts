@@ -70,16 +70,18 @@ describe("model catalog", () => {
 		}
 	});
 
-	test("SWE-2.1 exposes every normal effort level", () => {
-		const models = catalog.models.filter((model) => model.family === "swe-2-1");
-		expect(models.map((model) => model.effort).sort()).toEqual([
+	test("the effort floor is high, xhigh and max", () => {
+		const forbidden = new Set(["none", "minimal", "low", "medium"]);
+		for (const model of catalog.models) {
+			expect(forbidden.has(model.effort)).toBe(false);
+		}
+		const swe21 = catalog.models.filter((model) => model.family === "swe-2-1");
+		expect(swe21.map((model) => model.effort).sort()).toEqual([
 			"high",
-			"low",
 			"max",
-			"medium",
 			"xhigh",
 		]);
-		for (const model of models) {
+		for (const model of swe21) {
 			expect(model.id).toBe(`swe-2-1-${model.effort}`);
 			expect(model.router_id).toBe(`devin/swe-2-1-${model.effort}`);
 			expect(model.amp_id).toBe(model.router_id);

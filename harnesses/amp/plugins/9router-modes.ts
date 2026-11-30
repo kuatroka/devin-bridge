@@ -69,14 +69,6 @@ export default function (amp: PluginAPI) {
 			description: 'DeepSeek V4.1 Flash via OpenCode free tier (9Router). Default effort.',
 		},
 		{
-			key: 'oc-ds-flash-41-none',
-			label: 'OC DS Flash 4.1 none',
-			model: 'oc/deepseek-v4.1-flash-free',
-			effort: 'none',
-			color: '#0ea5e9',
-			description: 'DeepSeek V4.1 Flash via OpenCode free tier (9Router), reasoning disabled.',
-		},
-		{
 			key: 'oc-ds-flash-41-high',
 			label: 'OC DS Flash 4.1 high',
 			model: 'oc/deepseek-v4.1-flash-free',
@@ -91,17 +83,6 @@ export default function (amp: PluginAPI) {
 			effort: 'max',
 			color: '#0ea5e9',
 			description: 'DeepSeek V4.1 Flash via OpenCode free tier (9Router), maximum reasoning.',
-		},
-		// Devin SWE-2 via the local Devin bridge (devin/swe-2-*). The reasoning
-		// level is baked into each upstream model variant; declare it too so
-		// the agent definition reports effort to Langfuse and AgentEval.
-		{
-			key: 'devin-swe2-medium',
-			label: 'Devin SWE-2 medium',
-			model: 'devin/swe-2-medium',
-			effort: 'medium',
-			color: '#7c3aed',
-			description: 'Devin SWE-2 via the local Devin bridge, medium reasoning.',
 		},
 		{
 			key: 'devin-swe2-high',
@@ -118,25 +99,6 @@ export default function (amp: PluginAPI) {
 			effort: 'max',
 			color: '#7c3aed',
 			description: 'Devin SWE-2 via the local Devin bridge, maximum reasoning.',
-		},
-		// Devin SWE-2.1 via the local Devin bridge (devin/swe-2-1-*). The reasoning
-		// level is baked into each upstream model variant; declare it too so the
-		// agent definition reports effort to Langfuse and AgentEval.
-		{
-			key: 'devin-swe21-low',
-			label: 'Devin SWE-2.1 low',
-			model: 'devin/swe-2-1-low',
-			effort: 'low',
-			color: '#8b5cf6',
-			description: 'Devin SWE-2.1 via the local Devin bridge, low reasoning.',
-		},
-		{
-			key: 'devin-swe21-medium',
-			label: 'Devin SWE-2.1 medium',
-			model: 'devin/swe-2-1-medium',
-			effort: 'medium',
-			color: '#8b5cf6',
-			description: 'Devin SWE-2.1 via the local Devin bridge, medium reasoning.',
 		},
 		{
 			key: 'devin-swe21-high',
@@ -161,15 +123,6 @@ export default function (amp: PluginAPI) {
 			effort: 'max',
 			color: '#8b5cf6',
 			description: 'Devin SWE-2.1 via the local Devin bridge, maximum reasoning.',
-		},
-		// Devin SWE-2 Flash (devin/swe-2-flash-*). Devin serves no low tier for Flash.
-		{
-			key: 'devin-swe2-flash-medium',
-			label: 'Devin SWE-2 Flash medium',
-			model: 'devin/swe-2-flash-medium',
-			effort: 'medium',
-			color: '#a855f7',
-			description: 'Devin SWE-2 Flash via the local Devin bridge, medium reasoning.',
 		},
 		{
 			key: 'devin-swe2-flash-high',
@@ -232,14 +185,6 @@ export default function (amp: PluginAPI) {
 			description: 'DeepSeek V4.1 Flash via Devin. Default effort.',
 		},
 		{
-			key: 'devin-ds-flash-41-none',
-			label: 'Devin DS Flash 4.1 none',
-			model: 'devin/deepseek-v4.1-flash-none',
-			effort: 'none',
-			color: '#10b981',
-			description: 'DeepSeek V4.1 Flash via Devin, reasoning disabled.',
-		},
-		{
 			key: 'devin-ds-flash-41-high',
 			label: 'Devin DS Flash 4.1 high',
 			model: 'devin/deepseek-v4.1-flash-high',
@@ -255,24 +200,6 @@ export default function (amp: PluginAPI) {
 			color: '#10b981',
 			description: 'DeepSeek V4.1 Flash via Devin, maximum reasoning.',
 		},
-		// Gemini 4 Carbon served by Devin (devin/gemini-4-carbon-*). The effort is
-		// baked into each upstream UID; declare it for reporting parity.
-		{
-			key: 'devin-g4-carbon-low',
-			label: 'Devin G4 Carbon low',
-			model: 'devin/gemini-4-carbon-low',
-			effort: 'low',
-			color: '#14b8a6',
-			description: 'Gemini 4 Carbon via the local Devin bridge, low reasoning.',
-		},
-		{
-			key: 'devin-g4-carbon-medium',
-			label: 'Devin G4 Carbon medium',
-			model: 'devin/gemini-4-carbon-medium',
-			effort: 'medium',
-			color: '#14b8a6',
-			description: 'Gemini 4 Carbon via the local Devin bridge, medium reasoning.',
-		},
 		{
 			key: 'devin-g4-carbon-high',
 			label: 'Devin G4 Carbon high',
@@ -280,24 +207,6 @@ export default function (amp: PluginAPI) {
 			effort: 'high',
 			color: '#14b8a6',
 			description: 'Gemini 4 Carbon via the local Devin bridge, high reasoning.',
-		},
-		// Gemini 4 Hydrogen served by Devin (devin/gemini-4-hydrogen-*). Devin
-		// serves low, medium, high, and xhigh tiers for Hydrogen.
-		{
-			key: 'devin-g4-hydrogen-low',
-			label: 'Devin G4 Hydrogen low',
-			model: 'devin/gemini-4-hydrogen-low',
-			effort: 'low',
-			color: '#06b6d4',
-			description: 'Gemini 4 Hydrogen via the local Devin bridge, low reasoning.',
-		},
-		{
-			key: 'devin-g4-hydrogen-medium',
-			label: 'Devin G4 Hydrogen medium',
-			model: 'devin/gemini-4-hydrogen-medium',
-			effort: 'medium',
-			color: '#06b6d4',
-			description: 'Gemini 4 Hydrogen via the local Devin bridge, medium reasoning.',
 		},
 		{
 			key: 'devin-g4-hydrogen-high',
@@ -315,24 +224,6 @@ export default function (amp: PluginAPI) {
 			color: '#06b6d4',
 			description: 'Gemini 4 Hydrogen via the local Devin bridge, extra-high reasoning.',
 		},
-		// Gemini 4 Neon served by Devin (devin/gemini-4-neon-*). Same effort
-		// ladder as Hydrogen: low, medium, high, xhigh.
-		{
-			key: 'devin-g4-neon-low',
-			label: 'Devin G4 Neon low',
-			model: 'devin/gemini-4-neon-low',
-			effort: 'low',
-			color: '#84cc16',
-			description: 'Gemini 4 Neon via the local Devin bridge, low reasoning.',
-		},
-		{
-			key: 'devin-g4-neon-medium',
-			label: 'Devin G4 Neon medium',
-			model: 'devin/gemini-4-neon-medium',
-			effort: 'medium',
-			color: '#84cc16',
-			description: 'Gemini 4 Neon via the local Devin bridge, medium reasoning.',
-		},
 		{
 			key: 'devin-g4-neon-high',
 			label: 'Devin G4 Neon high',
@@ -348,25 +239,6 @@ export default function (amp: PluginAPI) {
 			effort: 'xhigh',
 			color: '#84cc16',
 			description: 'Gemini 4 Neon via the local Devin bridge, extra-high reasoning.',
-		},
-		// GPT-6.2 Sol served by Devin (devin/gpt-6-2-sol-*). Full effort range.
-		// GPT-6.2 Astra served by Devin (devin/gpt-6-2-astra-*). Full effort range,
-		// same Devin-Local restriction as Sol.
-		{
-			key: 'devin-gpt62-sol-low',
-			label: 'Devin GPT-6.2 Sol low',
-			model: 'devin/gpt-6-2-sol-low',
-			effort: 'low',
-			color: '#f97316',
-			description: 'GPT-6.2 Sol via the local Devin bridge, low reasoning.',
-		},
-		{
-			key: 'devin-gpt62-sol-medium',
-			label: 'Devin GPT-6.2 Sol medium',
-			model: 'devin/gpt-6-2-sol-medium',
-			effort: 'medium',
-			color: '#f97316',
-			description: 'GPT-6.2 Sol via the local Devin bridge, medium reasoning.',
 		},
 		{
 			key: 'devin-gpt62-sol-high',
@@ -391,22 +263,6 @@ export default function (amp: PluginAPI) {
 			effort: 'max',
 			color: '#f97316',
 			description: 'GPT-6.2 Sol via the local Devin bridge, maximum reasoning.',
-		},
-		{
-			key: 'devin-gpt62-astra-low',
-			label: 'Devin GPT-6.2 Astra low',
-			model: 'devin/gpt-6-2-astra-low',
-			effort: 'low',
-			color: '#fb923c',
-			description: 'GPT-6.2 Astra via the local Devin bridge, low reasoning.',
-		},
-		{
-			key: 'devin-gpt62-astra-medium',
-			label: 'Devin GPT-6.2 Astra medium',
-			model: 'devin/gpt-6-2-astra-medium',
-			effort: 'medium',
-			color: '#fb923c',
-			description: 'GPT-6.2 Astra via the local Devin bridge, medium reasoning.',
 		},
 		{
 			key: 'devin-gpt62-astra-high',

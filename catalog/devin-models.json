@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-11-24",
+ "updated_at": "2026-11-30",
  "provider": {
   "name": "devin",
   "bridge_base_url": "http://127.0.0.1:20130/v1",
@@ -8,30 +8,6 @@
   "amp_prefix": "devin"
  },
  "models": [
-  {
-   "id": "claude-fable-5-1-low",
-   "family": "claude-fable-5-1",
-   "effort": "low",
-   "aliases": [],
-   "router_id": "devin/claude-fable-5-1-low",
-   "router_aliases": [],
-   "amp_id": null,
-   "amp_maps_to": null,
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
-   "id": "claude-fable-5-1-medium",
-   "family": "claude-fable-5-1",
-   "effort": "medium",
-   "aliases": [],
-   "router_id": "devin/claude-fable-5-1-medium",
-   "router_aliases": [],
-   "amp_id": null,
-   "amp_maps_to": null,
-   "devin_uid": null,
-   "source": "devin"
-  },
   {
    "id": "claude-fable-5-1-high",
    "family": "claude-fable-5-1",
@@ -63,38 +39,6 @@
    "aliases": [],
    "router_id": "devin/claude-fable-5-1-max",
    "router_aliases": [],
-   "amp_id": null,
-   "amp_maps_to": null,
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
-   "id": "claude-haiku-5-5-low",
-   "family": "claude-haiku-5-5",
-   "effort": "low",
-   "aliases": [
-    "haiku-5-5-low"
-   ],
-   "router_id": "devin/claude-haiku-5-5-low",
-   "router_aliases": [
-    "devin/haiku-5-5-low"
-   ],
-   "amp_id": null,
-   "amp_maps_to": null,
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
-   "id": "claude-haiku-5-5-medium",
-   "family": "claude-haiku-5-5",
-   "effort": "medium",
-   "aliases": [
-    "haiku-5-5-medium"
-   ],
-   "router_id": "devin/claude-haiku-5-5-medium",
-   "router_aliases": [
-    "devin/haiku-5-5-medium"
-   ],
    "amp_id": null,
    "amp_maps_to": null,
    "devin_uid": null,
@@ -149,22 +93,6 @@
    "source": "devin"
   },
   {
-   "id": "claude-opus-5-5-medium",
-   "family": "claude-opus-5-5",
-   "effort": "medium",
-   "aliases": [
-    "opus-5-5-medium"
-   ],
-   "router_id": "devin/claude-opus-5-5-medium",
-   "router_aliases": [
-    "devin/opus-5-5-medium"
-   ],
-   "amp_id": null,
-   "amp_maps_to": null,
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
    "id": "claude-opus-5-5-high",
    "family": "claude-opus-5-5",
    "effort": "high",
@@ -213,18 +141,6 @@
    "source": "devin"
   },
   {
-   "id": "swe-2-medium",
-   "family": "swe-2",
-   "effort": "medium",
-   "aliases": [],
-   "router_id": "devin/swe-2-medium",
-   "router_aliases": [],
-   "amp_id": "devin/swe-2-medium",
-   "amp_maps_to": "devin/swe-2-medium",
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
    "id": "swe-2-high",
    "family": "swe-2",
    "effort": "high",
@@ -245,30 +161,6 @@
    "router_aliases": [],
    "amp_id": "devin/swe-2-max",
    "amp_maps_to": "devin/swe-2-max",
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
-   "id": "swe-2-1-low",
-   "family": "swe-2-1",
-   "effort": "low",
-   "aliases": [],
-   "router_id": "devin/swe-2-1-low",
-   "router_aliases": [],
-   "amp_id": "devin/swe-2-1-low",
-   "amp_maps_to": "devin/swe-2-1-low",
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
-   "id": "swe-2-1-medium",
-   "family": "swe-2-1",
-   "effort": "medium",
-   "aliases": [],
-   "router_id": "devin/swe-2-1-medium",
-   "router_aliases": [],
-   "amp_id": "devin/swe-2-1-medium",
-   "amp_maps_to": "devin/swe-2-1-medium",
    "devin_uid": null,
    "source": "devin"
   },
@@ -309,18 +201,6 @@
    "source": "devin"
   },
   {
-   "id": "swe-2-flash-medium",
-   "family": "swe-2-flash",
-   "effort": "medium",
-   "aliases": [],
-   "router_id": "devin/swe-2-flash-medium",
-   "router_aliases": [],
-   "amp_id": "devin/swe-2-flash-medium",
-   "amp_maps_to": "devin/swe-2-flash-medium",
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
    "id": "swe-2-flash-high",
    "family": "swe-2-flash",
    "effort": "high",
@@ -345,30 +225,6 @@
    "source": "devin"
   },
   {
-   "id": "gemini-4-carbon-low",
-   "family": "gemini-4-carbon",
-   "effort": "low",
-   "aliases": [],
-   "router_id": "devin/gemini-4-carbon-low",
-   "router_aliases": [],
-   "amp_id": "devin/gemini-4-carbon-low",
-   "amp_maps_to": "devin/gemini-4-carbon-low",
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
-   "id": "gemini-4-carbon-medium",
-   "family": "gemini-4-carbon",
-   "effort": "medium",
-   "aliases": [],
-   "router_id": "devin/gemini-4-carbon-medium",
-   "router_aliases": [],
-   "amp_id": "devin/gemini-4-carbon-medium",
-   "amp_maps_to": "devin/gemini-4-carbon-medium",
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
    "id": "gemini-4-carbon-high",
    "family": "gemini-4-carbon",
    "effort": "high",
@@ -377,30 +233,6 @@
    "router_aliases": [],
    "amp_id": "devin/gemini-4-carbon-high",
    "amp_maps_to": "devin/gemini-4-carbon-high",
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
-   "id": "gemini-4-hydrogen-low",
-   "family": "gemini-4-hydrogen",
-   "effort": "low",
-   "aliases": [],
-   "router_id": "devin/gemini-4-hydrogen-low",
-   "router_aliases": [],
-   "amp_id": "devin/gemini-4-hydrogen-low",
-   "amp_maps_to": "devin/gemini-4-hydrogen-low",
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
-   "id": "gemini-4-hydrogen-medium",
-   "family": "gemini-4-hydrogen",
-   "effort": "medium",
-   "aliases": [],
-   "router_id": "devin/gemini-4-hydrogen-medium",
-   "router_aliases": [],
-   "amp_id": "devin/gemini-4-hydrogen-medium",
-   "amp_maps_to": "devin/gemini-4-hydrogen-medium",
    "devin_uid": null,
    "source": "devin"
   },
@@ -429,30 +261,6 @@
    "source": "devin"
   },
   {
-   "id": "gemini-4-neon-low",
-   "family": "gemini-4-neon",
-   "effort": "low",
-   "aliases": [],
-   "router_id": "devin/gemini-4-neon-low",
-   "router_aliases": [],
-   "amp_id": "devin/gemini-4-neon-low",
-   "amp_maps_to": "devin/gemini-4-neon-low",
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
-   "id": "gemini-4-neon-medium",
-   "family": "gemini-4-neon",
-   "effort": "medium",
-   "aliases": [],
-   "router_id": "devin/gemini-4-neon-medium",
-   "router_aliases": [],
-   "amp_id": "devin/gemini-4-neon-medium",
-   "amp_maps_to": "devin/gemini-4-neon-medium",
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
    "id": "gemini-4-neon-high",
    "family": "gemini-4-neon",
    "effort": "high",
@@ -473,30 +281,6 @@
    "router_aliases": [],
    "amp_id": "devin/gemini-4-neon-xhigh",
    "amp_maps_to": "devin/gemini-4-neon-xhigh",
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
-   "id": "gpt-6-2-sol-low",
-   "family": "gpt-6-2-sol",
-   "effort": "low",
-   "aliases": [],
-   "router_id": "devin/gpt-6-2-sol-low",
-   "router_aliases": [],
-   "amp_id": "devin/gpt-6-2-sol-low",
-   "amp_maps_to": "devin/gpt-6-2-sol-low",
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
-   "id": "gpt-6-2-sol-medium",
-   "family": "gpt-6-2-sol",
-   "effort": "medium",
-   "aliases": [],
-   "router_id": "devin/gpt-6-2-sol-medium",
-   "router_aliases": [],
-   "amp_id": "devin/gpt-6-2-sol-medium",
-   "amp_maps_to": "devin/gpt-6-2-sol-medium",
    "devin_uid": null,
    "source": "devin"
   },
@@ -533,30 +317,6 @@
    "router_aliases": [],
    "amp_id": "devin/gpt-6-2-sol-max",
    "amp_maps_to": "devin/gpt-6-2-sol-max",
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
-   "id": "gpt-6-2-astra-low",
-   "family": "gpt-6-2-astra",
-   "effort": "low",
-   "aliases": [],
-   "router_id": "devin/gpt-6-2-astra-low",
-   "router_aliases": [],
-   "amp_id": "devin/gpt-6-2-astra-low",
-   "amp_maps_to": "devin/gpt-6-2-astra-low",
-   "devin_uid": null,
-   "source": "devin"
-  },
-  {
-   "id": "gpt-6-2-astra-medium",
-   "family": "gpt-6-2-astra",
-   "effort": "medium",
-   "aliases": [],
-   "router_id": "devin/gpt-6-2-astra-medium",
-   "router_aliases": [],
-   "amp_id": "devin/gpt-6-2-astra-medium",
-   "amp_maps_to": "devin/gpt-6-2-astra-medium",
    "devin_uid": null,
    "source": "devin"
   },
@@ -606,18 +366,6 @@
    "amp_id": "devin/deepseek-v4.1-flash",
    "amp_maps_to": "devin/deepseek-v4.1-flash",
    "devin_uid": "deepseek-v4-1-flash-1017-low",
-   "source": "devin"
-  },
-  {
-   "id": "deepseek-v4.1-flash-none",
-   "family": "deepseek-v4.1-flash",
-   "effort": "none",
-   "aliases": [],
-   "router_id": "devin/deepseek-v4.1-flash-none",
-   "router_aliases": [],
-   "amp_id": "devin/deepseek-v4.1-flash-none",
-   "amp_maps_to": "devin/deepseek-v4.1-flash-none",
-   "devin_uid": "deepseek-v4-1-flash-1017-none",
    "source": "devin"
   },
   {

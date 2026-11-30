@@ -4,10 +4,10 @@ Status: complete. All live systems use `devin/` as the canonical prefix.
 
 ## Completed
 
-- `catalog/devin-models.json` is the source of truth for 36 Devin models and 9 upstream aliases.
+- `catalog/devin-models.json` is the source of truth for 30 Devin models and 6 upstream aliases (high/xhigh/max floor).
 - The canonical 9Router and Amp prefix is `devin`.
 - `harnesses/droid/src/generated-catalog.ts` is generated from the manifest; the bridge imports it.
-- The bridge exposes 45 `devin/*` models on `127.0.0.1:20130`.
+- The bridge exposes 36 `devin/*` models on `127.0.0.1:20130`.
 - The 9Router provider node `Devin bridge` uses prefix `devin`.
 - The 9Router `providerConnections` entry `Local Devin bridge` uses prefix `devin`.
 - The 9Router `customModels` kv cache has 27 `devin|...` rows and zero `dv|...` rows.

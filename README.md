@@ -18,20 +18,23 @@ Connect/protobuf protocol directly; it does not shell out to the `devin` CLI.
 
 | Family | IDs | Upstream |
 | ------ | --- | -------- |
-| Fable 5.1 | `claude-fable-5-1-{low,medium,high,xhigh,max}` | `claude-fable-5-1-*` |
-| Haiku 5.5 | `claude-haiku-5-5-{low,medium,high,xhigh,max}` | `claude-haiku-5-5-*` |
-| Haiku 5.5 alias | `haiku-5-5-{low,medium,high,xhigh,max}` | same upstream as above |
-| Opus 5.5 | `claude-opus-5-5-{medium,high,xhigh,max}` | `claude-opus-5-5-*` |
-| Opus 5.5 alias | `opus-5-5-{medium,high,xhigh,max}` | same upstream as above |
-| SWE-2 | `swe-2-{medium,high,max}` | `swe-2-*` |
-| SWE-2.1 | `swe-2-1-{low,medium,high,xhigh,max}` | same |
-| SWE-2 Flash | `swe-2-flash-{medium,high,max}` | same |
-| Gemini 4 Carbon | `gemini-4-carbon-{low,medium,high}` | same |
-| Gemini 4 Hydrogen | `gemini-4-hydrogen-{low,medium,high,xhigh}` | same |
-| Gemini 4 Neon | `gemini-4-neon-{low,medium,high,xhigh}` | same |
-| GPT-6.2 Sol | `gpt-6-2-sol-{low,medium,high,xhigh,max}` | same |
-| GPT-6.2 Astra | `gpt-6-2-astra-{low,medium,high,xhigh,max}` | same |
-| DeepSeek V4.1 Flash | `deepseek-v4.1-flash`, `-none`, `-high`, `-max` | `deepseek-v4-1-flash-1017-*` |
+| Fable 5.1 | `claude-fable-5-1-{high,xhigh,max}` | `claude-fable-5-1-*` |
+| Haiku 5.5 | `claude-haiku-5-5-{high,xhigh,max}` | `claude-haiku-5-5-*` |
+| Haiku 5.5 alias | `haiku-5-5-{high,xhigh,max}` | same upstream as above |
+| Opus 5.5 | `claude-opus-5-5-{high,xhigh,max}` | `claude-opus-5-5-*` |
+| Opus 5.5 alias | `opus-5-5-{high,xhigh,max}` | same upstream as above |
+| SWE-2 | `swe-2-{high,max}` | `swe-2-*` |
+| SWE-2.1 | `swe-2-1-{high,xhigh,max}` | same |
+| SWE-2 Flash | `swe-2-flash-{high,max}` | same |
+| Gemini 4 Carbon | `gemini-4-carbon-{high}` | same |
+| Gemini 4 Hydrogen | `gemini-4-hydrogen-{high,xhigh}` | same |
+| Gemini 4 Neon | `gemini-4-neon-{high,xhigh}` | same |
+| GPT-6.2 Sol | `gpt-6-2-sol-{high,xhigh,max}` | same |
+| GPT-6.2 Astra | `gpt-6-2-astra-{high,xhigh,max}` | same |
+| DeepSeek V4.1 Flash | `deepseek-v4.1-flash`, `-high`, `-max` | `deepseek-v4-1-flash-1017-*` |
+
+The catalog serves the high/xhigh/max effort floor. Low, medium and none
+variants were retired so every harness sees the same ladder.
 
 The `haiku-5-5-*` and `opus-5-5-*` aliases exist because some clients (Amp)
 refuse to route Claude-named model IDs through a custom OpenAI-compatible
