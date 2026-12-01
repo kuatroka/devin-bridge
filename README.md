@@ -94,6 +94,11 @@ The 9Router provider node is one-time configuration. Adding a model does not
 require a new provider entry; 9Router discovers the model from the bridge's
 `GET /v1/models`.
 
+Effort selection exists only because 9Router encodes it. Amp never sends an
+effort field to a Custom URL connection and engy does not parse the
+`(effort)` model-ID suffix, so bypassing 9Router loses per-request effort.
+The measured verdict is in [docs/effort-routing.md](docs/effort-routing.md).
+
 ## Configuration
 
 | Setting | Default | Where |
