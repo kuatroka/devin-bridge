@@ -98,3 +98,32 @@ as a Custom URL connection via
 A copy of the server lived at `/tmp/amp-capture/capture.ts`; recreate it
 from this description if needed, it is intentionally not committed because
 it is a probe, not infrastructure.
+
+## Endpoint: use lb.engy.ai, not api.engy.ai (2026-12-03)
+
+engy serves the same API from two endpoints:
+
+- `https://api.engy.ai/v1` — behind Cloudflare. Unreachable from Spain
+  during LaLiga broadcast windows: Spanish ISPs (Movistar, MásOrange,
+  Vodafone, DIGI) blackhole Cloudflare IPs under a court order. Observed
+  2026-12-02: TCP timeouts to 188.114.96.5/97.5 from Orange Spain while
+  the same /24 neighbors answered fine. Recurs on match evenings and
+  weekends for hours. Live block status: https://hayahora.futbol.
+- `https://lb.engy.ai/v1` — engy's direct load balancer, no Cloudflare.
+  Same API keys and paths. Provided by engy support as the official
+  workaround. Verified 2026-12-03: completions work, and
+  `reasoning_effort: "max"` still produces reasoning tokens (28 vs 0
+  without), so the whole 9Router effort ladder passes through unchanged.
+
+**9Router's ENGY node is pointed at `https://lb.engy.ai/v1`.** Do not
+revert it to api.engy.ai. If it ever flips back (9Router UI edit,
+config reset), the symptoms are multi-hour 502/ETIMEDOUT outages on
+weekend and match-evening Spain time while engy insists all is well.
+
+Change procedure if ever needed again: in `~/.9router/db/data.sqlite`,
+table `providerNodes`, row `name='ENGY'`, edit `data` JSON `baseUrl`,
+no restart needed (9Router re-reads live). If requests were failing
+before the edit, also clear `modelLock_*`, `errorCode`, `lastError`,
+`lastErrorAt` keys and reset `testStatus` in the matching
+`providerConnections` row, or 9Router keeps the node locked out for a
+backoff period.
